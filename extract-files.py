@@ -34,9 +34,12 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so')
-        .sig_replace('08 AD 40 F9', '08 A9 40 F9'),
+        # Android 17 QPR2 moved the slots of the Surface vtable: call Surface::connect(int)
+        .sig_replace('08 AD 40 F9', '08 5D 40 F9'),
     'system/lib64/libcamera_mianode_jni.xiaomi.so': blob_fixup()
-        .add_needed('libgui_shim_miuicamera.so'),
+        .add_needed('libgui_shim_miuicamera.so')
+        # Android 17 QPR2 moved the slots of the Surface vtable: call Surface::connect(int)
+        .sig_replace('08 AD 40 F9', '08 5D 40 F9'),
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
     'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
